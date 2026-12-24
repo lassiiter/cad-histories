@@ -19,7 +19,7 @@ from cadhistories import load, segments
 
 
 def kernel():
-    """Open CASCADE's part, imported only by the worker processes."""
+    """The functions that build and measure a design in Open CASCADE, imported only where they are needed."""
     from OCP.BRepAlgoAPI import BRepAlgoAPI_Common, BRepAlgoAPI_Cut, BRepAlgoAPI_Fuse
     from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakeVertex, BRepBuilderAPI_MakeWire, BRepBuilderAPI_Transform
     from OCP.BRepCheck import BRepCheck_Analyzer
@@ -163,15 +163,15 @@ def kernel():
         BRepGProp.SurfaceProperties_s(body, a, 1e-9)
         return {"volume": v.Mass(), "area": a.Mass(), "valid": BRepCheck_Analyzer(body).IsValid()}
 
-    return lambda design: measure(build(design))
+    return build, measure
 
 
 def worker():
-    run = kernel()
+    build, measure = kernel()
     for line in sys.stdin:
         design = json.loads(line)
         try:
-            answer = run(design)
+            answer = measure(build(design))
         except Exception as e:
             answer = {"error": f"{type(e).__name__}: {e}"[:200]}
         print(json.dumps(answer), flush=True)

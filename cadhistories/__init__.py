@@ -14,12 +14,12 @@ BOOLEANS = ("join", "cut", "intersect")
 
 
 def load(source=None, root=ROOT):
-    """Yields every design, or those of one source: "own", "whucad", "fusion360" or, once fetched, "deepcad"."""
+    """Yields every design, or those of one source: "own", "whucad", "fusion360" or "deepcad"."""
     files = sorted((Path(root) / "designs").glob("*/*.jsonl*"))
     if source is not None:
         files = [f for f in files if f.parent.name == source]
         if not files:
-            raise FileNotFoundError(f"no designs for {source!r}" + (": run tools/fetch_deepcad.py" if source == "deepcad" else ""))
+            raise FileNotFoundError(f"no designs for {source!r}")
     for file in files:
         opener = gzip.open if file.suffix == ".gz" else open
         with opener(file, "rt", encoding="utf-8") as lines:

@@ -24,7 +24,7 @@ class Designs(unittest.TestCase):
             self.assertEqual(problems(d), [], d["id"])
             self.assertNotIn(d["id"], ids)
             ids.add(d["id"])
-        self.assertGreater(len(ids), 8000)
+        self.assertEqual(len(ids), 17784)
 
     def test_problems_are_found(self):
         good = next(load("own"))

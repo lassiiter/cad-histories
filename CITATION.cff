@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this collection and the sources that you use, which README.md lists."
+type: dataset
+title: "CAD Histories: Parametric Designs with Independent Reference Values"
+authors:
+  - family-names: Lassiter
+    given-names: Tristan
+repository-code: "https://github.com/lassiiter/cad-histories"
